@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+  <head>
+    <title>CozyDew Café</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>CozyDew Café</h1>
+  <p>Your cozy place for coffee </p>
+</header>
+
+<nav>
+  <a onclick="showSection('home')">Home</a>
+  <a onclick="showSection('menu')">Menu</a>
+  <a onclick="showSection('cart')" id="cartNav">Cart</a>
+  <a onclick="showSection('history')">Order History</a>
+  <a id="logoutBtn" onclick="signOut()" style="display:none;">Logout</a>
+</nav>
+
+<section id="home" class="active">
+  <div class="cafe">
+    <h2>Welcome to CozyDew!</h2>
+    <p>Start your day with our Cozy Coffee</p>
+  </div>
+</section>
+
+<section id="menu">
+    <h2 style="text-align:center">Our Menu</h2>
+
+    
+    <div class="top-controls">
+        <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+        <button class="filter-btn" onclick="filterMenu('hot')">Hot</button>
+        <button class="filter-btn" onclick="filterMenu('iced')">Iced</button>
+        <button class="filter-btn" onclick="filterMenu('matcha')">Matcha</button>
+        
+
+        <input type="text" id="searchInput" placeholder="Search
+        " onkeyup="searchMenu()">
+    </div>
+
+    
+    <div class="menu-items" id="staticMenu">
+
+       
+        <div class="item" data-category="hot">
+            <img src="https://i.pinimg.com/736x/fe/13/41/fe13412250287fc60f891dde486725dc.jpg">
+            <h3>Hot Mocha</h3><p>₱130</p>
+            <button onclick="order('Hot Mocha',130)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="hot">
+            <img src="https://jp.pinterest.com/pin/4601130820784788224/">
+            <h3>Hot Caramel Latte</h3><p>₱130</p>
+            <button onclick="order('Hot Caramel latte',130)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="hot">
+            <img src="https://jp.pinterest.com/pin/211317407512538009/">
+            <h3>Hot vanilla latte</h3><p>₱130</p>
+            <button onclick="order('Hot vanilla latte',130)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="hot">
+            <img src="https://jp.pinterest.com/pin/640566747032925124/">
+            <h3>Hot Mocha</h3><p>₱130</p>
+            <button onclick="order('Hot mocha latte',130)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="hot">
+            <img src="https://jp.pinterest.com/pin/13018286413291355/">
+            <h3>Flat white</h3><p>₱130</p>
+            <button onclick="order('Flat White',130)">Order Now</button>
+        </div>
+
+        <div class="item" data-category="hot">
+            <img src="https://i.pinimg.com/736x/f8/56/1e/f8561ea80e14bd1989b4fe87736e1468.jpg">
+            <h3>Cappuccino</h3><p>₱135</p>
+            <button onclick="order('Hot Cappuccino',135)">Order Now</button>
+        </div>
+
+        <div class="item" data-category="hot">
+            <img src="https://i.pinimg.com/736x/d6/f2/e9/d6f2e9113aa8f9aef8b59a8e28bd7255.jpg">
+            <h3>Americano</h3><p>₱110</p>
+            <button onclick="order('Americano',110)">Order Now</button>
+        </div>
+
+        <div class="item" data-category="hot,matcha">
+            <img src="https://i.pinimg.com/1200x/f3/35/3d/f3353da22218a4de90629ea801d6d0ff.jpg">
+            <h3>Hot Matcha Latte</h3><p>₱150</p>
+            <button onclick="order('Hot Matcha Latte',150)">Order Now</button>
+        </div>
+
+        <div class="item" data-category="hot">
+            <img src="https://i.pinimg.com/1200x/7f/7c/0a/7f7c0a441577459d9a0a01ee28b59cc5.jpg">
+            <h3>Hot Caramel Macchiato</h3><p>₱170</p>
+            <button onclick="order('Hot Caramel Macchiato',170)">Order Now</button>
+        </div>
+
+        
+        <div class="item" data-category="iced">
+            <img src="https://i.pinimg.com/736x/8f/b1/d5/8fb1d5410a11056dad5b9e39631bc8f7.jpg">
+            <h3>Iced Latte</h3><p>₱120</p>
+            <button onclick="order('Iced Latte',120)">Order Now</button>
+        </div>
+        
+      <div class="item" data-category="iced">
+            <img src="https://jp.pinterest.com/pin/431219733092448665/">
+            <h3>Iced Caramel latte</h3><p>₱120</p>
+            <button onclick="order('Iced Caramel Latte',120)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="iced">
+            <img src="https://jp.pinterest.com/pin/3448137205905039/">
+            <h3>Iced vanilla latte</h3><p>₱120</p>
+            <button onclick="order('Iced vanilla latte',120)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="iced">
+            <img src="https://jp.pinterest.com/pin/1018165428277866930/">
+            <h3>Iced hazelnut latte</h3><p>₱120</p>
+            <button onclick="order('Iced Hazelnut Latte',120)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="iced">
+            <img src="https://jp.pinterest.com/pin/507147608059752042/">
+            <h3>Iced white mocha</h3><p>₱120</p>
+            <button onclick="order('Iced White Mocha',120)">Order Now</button>
+        </div>
+        
+        <div class="item" data-category="iced">
+            <img src="https://i.pinimg.com/1200x/b5/b8/b2/b5b8b2c68ca834e4bbdb0715fbdea82e.jpg">
+            <h3>Iced Cappuccino</h3><p>₱140</p>
+            <button onclick="order('Iced Cappuccino',140)">Order Now</button>
+        </div>
+
+        <div class="item" data-category="iced">
+            <img src="https://i.pinimg.com/1200x/50/e8/5d/50e85de7a5d8cc5e0f588063a2bba617.jpg">
+            <h3>Iced Americano</h3><p>₱115</p>
+            <button onclick="order('Iced Americano',115)">Order Now</button>
+        </div>
+
+        <div class="item" data-category="iced matcha">
+            <img src="https://i.pinimg.com/736x/8e/56/1e/8e561e04efe00a09705d4632ae374133.jpg">
+            <h3>Iced Matcha Latte</h3><p>₱155</p>
+            <button onclick="order('Iced Matcha Latte',155)">Order Now</button>
+        </div>
+
+  
+</section>
+
+<section id="cart">
+  <h2>Your Cart</h2>
+  <ul id="cartList"></ul>
+  <p>Total: ₱<span id="cartTotal">0</span></p>
+  <button onclick="checkout()">Checkout</button>
+</section>
+
+<section id="history">
+  <h2>Order History</h2>
+  <div id="orderHistory"></div>
+</section>
+
+<div id="authModal">
+  <div class="auth-box">
+    <h2>Sign In</h2>
+    <div id="signinBox">
+      <input type="text" id="username" placeholder="Username">
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Password">
+        <span class="toggle-eye" onclick="togglePassword('password')">👁️</span>
+      </div>
+      <button onclick="signIn()">Sign In</button>
+      <p>Don't have an account? <a onclick="showSignUp()">Sign Up</a></p>
+    </div>
+    <div id="signupBox" style="display:none;">
+      <input type="text" id="newUser" placeholder="Username">
+      <input type="email" id="newEmail" placeholder="Email">
+      <div class="password-wrapper">
+        <input type="password" id="newPass" placeholder="Password">
+        <span class="toggle-eye" onclick="togglePassword('newPass')">👁️</span>
+      </div>
+      <button onclick="signUp()">Sign Up</button>
+      <p>Already have an account? <a onclick="showSignIn()">Sign In</a></p>
+    </div>
+  </div>
+</div>
+    <script src="script.js"></script>
+
+
+</body>
+</html>
